@@ -23,6 +23,12 @@ make build-upload
 Vous pouvez consulter le fichier `Makefile` pour une liste (non-exhaustive) de ce que vous pouvez faire avec platformio. Ce fichier contient
 également des alias de commande pour faciliter l'utilisation de platformio.
 
+# Documentation
+
+La génération de la documentation Doxygen est désactivée par défaut. Pour l'activer, configurez le projet avec `-DBUILD_DOCS=ON`, puis
+construisez la cible `docs` (par exemple, avec west : `west build app -- -DBUILD_DOCS=ON`, puis `west build -t docs`). Doxygen doit être
+installé pour construire cette cible. Les fichiers générés se trouvent dans `doc/html`.
+
 # Fonctionnement du code
 
 Le point d'entrée du code est situé dans le fichier `src/main.cpp`. Là, vous trouverez les fonctions nécessaires pour initialiser le robot,
