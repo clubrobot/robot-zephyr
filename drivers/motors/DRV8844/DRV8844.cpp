@@ -23,22 +23,29 @@
 LOG_MODULE_REGISTER(DRV8844, CONFIG_DRV8844_LOG_LEVEL);
 #define DRV8844_CHANNEL_COUNT 2
 
+/**
+ * @brief Structure représentant la configuration d'un canal du DRV8844
+ */
 struct drv8844_channel_config {
-    struct gpio_dt_spec en_gpio;
-    struct pwm_dt_spec pwm;
-    struct gpio_dt_spec dir_gpio;
+    struct gpio_dt_spec en_gpio; /// GPIO pour activer le canal
+    struct pwm_dt_spec pwm; /// PWM pour contrôler la vitesse du canal
+    struct gpio_dt_spec dir_gpio; /// GPIO pour contrôler la direction du canal
 };
 
-struct drv8844_data {
+/**
+ * @brief Structure représentant les données d'un canal du DRV8844
+ */
+struct drv8844_data {};
 
-};
-
+/**
+ * @brief Structure représentant la configuration du DRV8844
+ */
 struct drv8844_config {
-    uint8_t channel_count;
-    struct gpio_dt_spec reset_gpio;
-    struct gpio_dt_spec fault_gpio;
+    uint8_t channel_count; /// Nombre de canaux actifs du DRV8844
+    struct gpio_dt_spec reset_gpio; /// GPIO pour réinitialiser le DRV8844
+    struct gpio_dt_spec fault_gpio; /// GPIO pour lire l'état de défaut du DRV8844
 
-    struct drv8844_channel_config channels[DRV8844_CHANNEL_COUNT];
+    struct drv8844_channel_config channels[DRV8844_CHANNEL_COUNT]; /// Liste des configurations de chaque canal du DRV8844
 };
 
 static inline int drv8844_set_speed(const struct device *dev, uint8_t channel, float speed) {
