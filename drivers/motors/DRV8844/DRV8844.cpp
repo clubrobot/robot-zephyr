@@ -54,7 +54,7 @@ static inline int drv8844_set_speed(const struct device *dev, uint8_t channel, f
     gpio_pin_set_dt(&gpio_en, 1);
     gpio_pin_set_dt(&gpio_dir, speed > 0 ? 1 : 0);
 
-    const uint32_t pulse = static_cast<uint32_t>(magnitude) * pwm.period;
+    const auto pulse = static_cast<uint32_t>(static_cast<double>(magnitude) * pwm.period);
     pwm_set_dt(&pwm, pwm.period, pulse);
 
     return 0;
@@ -72,6 +72,7 @@ static int drv8844_set(const struct device* dev, enum query q, uint8_t channel, 
             return drv8844_set_speed(dev, channel, sensor_value_to_float(val));
         case MOTOR_ENABLE: {
             auto [gpio_en, pwm, gpio_dir] = config->channels[channel];
+            printk("val1: %d\n", val->val1);
             gpio_pin_set_dt(&gpio_en, val->val1 ? 1 : 0);
             return 0;
         }
