@@ -47,7 +47,7 @@ int main()
         }
 
         led_state = !led_state;
-        printf("LED state: %s\n", led_state ? "ON" : "OFF");
+        printk("LED state: %s\n", led_state ? "ON" : "OFF");
         k_sleep(Z_TIMEOUT_MS(1000));
     }
 }

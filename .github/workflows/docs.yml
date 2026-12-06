@@ -55,14 +55,14 @@ jobs:
 
       - name: Generate documentation
         run: |
-          west build app -- -DBUILD_DOCS=ON
+          west build Zephyr/app -- -DBUILD_DOCS=ON
           west build -t docs
-          touch doc/html/.nojekyll
+          touch Zephyr/doc/html/.nojekyll
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: doc/html
+          path: Zephyr/doc/html
 
   deploy:
     environment:
