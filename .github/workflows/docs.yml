@@ -32,6 +32,11 @@ jobs:
         with:
           path: Zephyr
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Initialize west workspace
         run: |
           if [ ! -f .west/config ]; then
@@ -43,11 +48,6 @@ jobs:
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
 
       - name: Install documentation tools
         run: |
