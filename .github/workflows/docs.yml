@@ -37,7 +37,8 @@ jobs:
           if [ ! -f .west/config ]; then
             west init -l Zephyr
           fi
-          west update
+          west update --narrow
+          west packages pip --install
           west zephyr-export
 
       - name: Configure GitHub Pages
