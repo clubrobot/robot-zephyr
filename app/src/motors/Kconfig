@@ -1,0 +1,7 @@
+menu "Wheel Motor"
+config WHEEL_MOTOR_MAX_SPEED
+    int "Maximum speed of the wheel motor"
+    default 100
+    help
+      Set the maximum speed for the wheel motor in %.
+endmenu

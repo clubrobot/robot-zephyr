@@ -5,6 +5,7 @@
  * SPDX-License-Identifier: AGPL-3.0
  *
  * @brief API pour implémenter un driver moteur
+ * @ingroup motors
  */
 
 #ifndef APP_MOTORS_H
@@ -27,7 +28,7 @@ enum query {
  * @brief Structure représentant l'API d'un driver moteur
  *
  * API qui doit être implémentée par tous les drivers moteurs utilisés par le club. Si vous avez besoin d'une
- * fonctionnalité spécifique, ajoutez une nouvelle entrée à l'énum query et implémentez la dans votre driver.
+ * fonctionnalité spécifique, ajoutez une nouvelle entrée à l'enum query et implémentez-la dans votre driver.
  */
 __subsystem struct motors_driver_api {
     /**

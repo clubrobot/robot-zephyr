@@ -1,0 +1,5 @@
+# Created by awing on 2026-12-07.
+# SPDX-License-Identifier: AGPL-3.0
+menu "Motors"
+rsource "motors/Kconfig"
+endmenu

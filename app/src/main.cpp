@@ -8,6 +8,7 @@
 #include <zephyr/logging/log.h>
 
 #include <drivers/motors.h>
+#include "motors/WheelMotor.h"
 
 LOG_MODULE_REGISTER(main, LOG_LEVEL_INF);
 
