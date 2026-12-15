@@ -47,6 +47,7 @@ jobs:
             west init -l Zephyr
           fi
           west update
+          west packages pip --install
 
       - name: Export Zephyr CMake package
         run: |
