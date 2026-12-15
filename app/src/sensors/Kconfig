@@ -1,0 +1,10 @@
+config SENSORS_LOG_LEVEL
+    int "Logging level for sensors"
+    default 3
+    help
+      Set the logging level for sensors. The levels are:
+      0 - None
+      1 - Error
+      2 - Warning
+      3 - Info
+      4 - Debug

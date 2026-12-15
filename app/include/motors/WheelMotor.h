@@ -30,8 +30,9 @@ namespace motors {
         /**
          * @brief Constructeur de la classe WheelMotor
          * @param drv8844 Pointeur vers le périphérique DRV8844 associé au moteur de roue
+         * @param channel Canal du DRV8844 utilisé pour le moteur de roue
          */
-        explicit WheelMotor(const struct device *drv8844) : drv8844(drv8844) {}
+        explicit WheelMotor(const struct device *drv8844, const int channel = 0) : drv8844(drv8844), channel(channel) {}
 
         /**
          * @brief Définit la vitesse du moteur de roue

@@ -3,3 +3,7 @@
 menu "Motors"
 rsource "motors/Kconfig"
 endmenu
+
+menu "Sensors"
+rsource "sensors/Kconfig"
+endmenu

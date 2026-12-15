@@ -9,6 +9,9 @@
 
 #include <drivers/motors.h>
 #include "motors/WheelMotor.h"
+#include "sensors/Codewheel.h"
+#include "device.h"
+
 
 LOG_MODULE_REGISTER(main, LOG_LEVEL_INF);
 
