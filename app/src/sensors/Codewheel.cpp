@@ -34,6 +34,10 @@ namespace motors {
     Codewheel::Codewheel(const struct device *codewheelDevice) : codewheelDevice(codewheelDevice) {
         if (auto ret = sensing_open_sensor_by_dt(codewheelDevice, &internal::cb_list, &codewheelSensor))
             LOG_ERR("Failed to open codewheel sensor: %d", ret);
+        cb_list = {
+            .on_data_event = internal::cb_sensor,
+            .context = this,
+        };
     }
 
     int Codewheel::getValue() const {

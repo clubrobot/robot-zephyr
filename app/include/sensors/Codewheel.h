@@ -8,9 +8,9 @@
 
 #ifndef APP_CODEWHEEL_H
 #define APP_CODEWHEEL_H
+#include "zephyr/sensing/sensing.h"
 
 struct device;
-typedef void* sensing_sensor_handle_t;
 namespace motors {
 
     class Codewheel {
@@ -37,6 +37,7 @@ namespace motors {
         const struct device* codewheelDevice; /// Pointeur vers le périphérique Codewheel associé au moteur de roue
         int value{0}; /// Valeur du codeur (nombre d'impulsions)
         sensing_sensor_handle_t codewheelSensor{};
+        struct sensing_callback_list cb_list; /// Liste des callbacks pour le capteur Codewheel, celle-ci doit être statique, ce qui implique que toutes les instances soient statiques
     };
 }
 
