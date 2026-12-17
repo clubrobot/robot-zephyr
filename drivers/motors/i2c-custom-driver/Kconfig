@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: AGPL-3.0
+
+menuconfig I2C_CUSTOM_DRIVER
+    bool "I2C custom driver support"
+    select I2C
+    help
+        This option enables the driver support for the I2C custom driver
+
+if I2C_CUSTOM_DRIVER
+
+
+
+module = I2C_CUSTOM_DRIVER
+module-str = I2C_CUSTOM_DRIVER
+source "subsys/logging/Kconfig.template.log_config"
+endif
