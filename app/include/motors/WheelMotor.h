@@ -39,11 +39,24 @@ namespace motors {
          * @param speed Vitesse souhaitée (valeur flottante entre -1.0 et 1.0)
          * @return 0 si la vitesse a été définie avec succès, sinon un code d'erreur
          */
-        int setSpeed(float speed) const; // NOLINT(*-use-nodiscard)
+        int setSpeed(float speed); // NOLINT(*-use-nodiscard)
+
+        /**
+         * @brief Vérifie si le moteur de roue est activé
+         * @return true si le moteur est activé, false sinon
+         */
+        [[nodiscard]] bool isEnabled() const { return enabled; }
+
+        /**
+         * @brief Désactive le moteur de roue
+         * @return 0 si le moteur a été désactivé avec succès, sinon un code d'erreur
+         */
+        int disable();
 
     private:
         const struct device *drv8844; /// Pointeur vers le périphérique DRV8844 associé au moteur de roue
         const uint8_t channel{0};     /// Canal du DRV8844 utilisé pour le moteur de roue
+        bool enabled = false;
     };
 } // namespace motors
 ///@}
