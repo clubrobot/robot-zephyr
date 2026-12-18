@@ -1,0 +1,22 @@
+# Créé par Awing le 17/12/2026
+# SPDX-License-Identifier: AGPL-3.0
+
+description: |
+  Binding décrivant le driver custom en I2C du club robot.
+
+compatible: "i2c-custom-driver"
+include: "i2c-device.yaml"
+
+properties:
+  reg:
+    required: true
+
+  left-id:
+    type: int
+    default: 1
+    description: L'identifiant du moteur gauche
+
+  right-id:
+    type: int
+    default: 2
+    description: L'identifiant du moteur droit

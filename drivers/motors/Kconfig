@@ -7,4 +7,5 @@ menuconfig MOTORS
 
 if MOTORS
 rsource "DRV8844/Kconfig"
+rsource "i2c-custom-driver/Kconfig"
 endif # MOTORS
