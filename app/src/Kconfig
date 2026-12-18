@@ -7,3 +7,7 @@ endmenu
 menu "Sensors"
 rsource "sensors/Kconfig"
 endmenu
+
+menu "Threads"
+rsource "threads/Kconfig"
+endmenu

@@ -17,13 +17,24 @@
  */
 namespace devices {
     /**
+     * @defgroup ihm
+     * @brief Périphériques liés à l'interface homme-machine (IHM)
+     * @{
+     */
+
+    static constexpr gpio_dt_spec led0 = GPIO_DT_SPEC_GET(DT_ALIAS(led0), gpios);
+
+    ///@}
+
+
+    /**
      * @addtogroup motors
      * @{
      */
-    static const device * const leftEncoder = DEVICE_DT_GET(DT_ALIAS(left_encoder));
-    static const device * const rightEncoder = DEVICE_DT_GET(DT_ALIAS(right_encoder));
-    static const device * const leftMotorDriver = DEVICE_DT_GET(DT_ALIAS(left_motor));
-    static const device * const rightMotorDriver = DEVICE_DT_GET(DT_ALIAS(right_motor));
+    static const struct device * const leftEncoder = DEVICE_DT_GET(DT_ALIAS(left_encoder));
+    static const struct device * const rightEncoder = DEVICE_DT_GET(DT_ALIAS(right_encoder));
+    static const struct device * const leftMotorDriver = DEVICE_DT_GET(DT_ALIAS(left_motor));
+    static const struct device * const rightMotorDriver = DEVICE_DT_GET(DT_ALIAS(right_motor));
 
     static constexpr int leftMotorChannelId = DT_PROP(DT_ALIAS(left_motor_channel), reg); 
     static constexpr int rightMotorChannelId = DT_PROP(DT_ALIAS(right_motor_channel), reg);

@@ -11,41 +11,61 @@
 #include "motors/WheelMotor.h"
 #include "sensors/Codewheel.h"
 #include "device.h"
+#include "threads.h"
 
 
 LOG_MODULE_REGISTER(main, LOG_LEVEL_INF);
 
-#define LED0_NODE DT_ALIAS(led0)
 
-static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(LED0_NODE, gpios);
+/**
+ * @brief Fait clignoter la led0 sur le pattern de la mort
+ */
+[[noreturn]] static inline void faultHandler() {
+    while (true) {
+        for (int i = 0; i < 8; i++) {
+            gpio_pin_toggle_dt(&devices::led0);
+            k_sleep(K_TIMEOUT_ABS_MS(100));
+        }
+        k_sleep(K_TIMEOUT_ABS_MS(1000));
+    }
+}
+
+/**
+ * Vérifie que tous les devices sont bien initialisé.
+ *
+ * @return -ENODEV si un device n'est pas bien initialisé
+ *
+ */
+static int initDevices() {
+    if (!gpio_is_ready_dt(&devices::led0)) {
+        LOG_ERR("LED device not ready yet");
+        return -ENODEV;
+    }
+
+    if (!device_is_ready(devices::leftEncoder)) {
+        LOG_ERR("left encoder device not ready yet");
+        return -ENODEV;
+    } if (!device_is_ready(devices::rightEncoder)) {
+        LOG_ERR("right encoder device not ready yet");
+        return -ENODEV;
+    } if (!device_is_ready(devices::leftMotorDriver)) {
+        LOG_ERR("left motor driver device not ready yet");
+        return -ENODEV;
+    } if (!device_is_ready(devices::rightMotorDriver)) {
+        LOG_ERR("right motor driver device not ready yet");
+        return -ENODEV;
+    }
+    return 0;
+}
+
 
 int main()
 {
-    printk("Starting...");
-    bool led_state = true;
-
-    if (!gpio_is_ready_dt(&led)) {
-        return 0;
+    // Initialisation
+    if (initDevices()) {
+        LOG_ERR("failed to initialize devices");
+        faultHandler();
     }
 
-    int ret = gpio_pin_configure_dt(&led, GPIO_OUTPUT_ACTIVE);
-    if (ret < 0) {
-        return 0;
-    }
-    int n = 0;
-    while (true) {
-        struct sensor_value val;
-        sensor_value_from_float(&val, static_cast<float>(n) / 10);
-        n++;
-        n %= 11;
-        printk("Set speed to %d\n", n / 10);
-        ret = gpio_pin_toggle_dt(&led);
-        if (ret < 0) {
-            return 0;
-        }
 
-        led_state = !led_state;
-        printk("LED state: %s\n", led_state ? "ON" : "OFF");
-        k_sleep(Z_TIMEOUT_MS(1000));
-    }
 }
