@@ -94,3 +94,5 @@ static int i2c_custom_driver_init(const struct device *dev) {
     DEVICE_DT_INST_DEFINE(n, i2c_custom_driver_init, NULL,                              \
         NULL, &i2c_custom_driver_config##inst, POST_KERNEL, CONFIG_SENSOR_INIT_PRIORITY,\
         &i2c_custom_driver_api);
+
+DT_INST_FOREACH_STATUS_OKAY(I2C_CUSTOM_DRIVER_INST)
