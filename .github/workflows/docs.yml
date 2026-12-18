@@ -52,8 +52,7 @@ jobs:
 
       - name: Generate documentation
         run: |
-          west build Zephyr/app -- -DBUILD_DOCS=ON
-          west build -t docs
+          west build -t docs -- -DBUILD_DOCS=ON
           touch Zephyr/doc/html/.nojekyll
 
       - name: Upload Pages artifact

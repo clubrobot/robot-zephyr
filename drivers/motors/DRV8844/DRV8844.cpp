@@ -1,8 +1,16 @@
-//
-// Created by awing on 11/16/26.
-// SPDX-License-Identifier: AGPL-3.0
-//
+/**
+ * @file DRV8844.cpp
+ * @ingroup motors
+ * @author Awing
+ * SPDX-License-Identifier: AGPL-3.0
+ * @date 2026-11-16
+ * @brief Driver pour le contrôleur de moteur DRV8844
+ */
 
+/**
+ * @addtogroup motors
+ * @{
+ */
 
 #define DT_DRV_COMPAT drv8844
 
@@ -148,7 +156,7 @@ static motors_driver_api drv_api = {
     .set = &drv8844_set,
     .get = &drv8844_get
 };
-
+///@}
 #define DRV8844_INST(n)                                                                 \
     static struct drv8844_data drv8844_data_##n;                                        \
     static const struct drv8844_config drv8844_cfg##n = {                               \

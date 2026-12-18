@@ -110,6 +110,11 @@
 		};
 	};
 
+	sensing: sensing-node {
+		compatible = "zephyr,sensing";
+		status = "okay";
+	};
+
 };
 
 &clk_hsi {
