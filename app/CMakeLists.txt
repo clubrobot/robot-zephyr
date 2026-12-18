@@ -9,7 +9,7 @@ find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 project(app LANGUAGES C CXX)
 
 target_include_directories(app PRIVATE include)
-target_sources(app PRIVATE src/main.cpp src/motors/WheelMotor.cpp src/sensors/Codewheel.cpp)
+add_subdirectory(src)
 
 option(BUILD_DOCS "Build documentation with Doxygen" OFF)
 

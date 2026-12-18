@@ -1,0 +1,91 @@
+# SPDX-License-Identifier: AGPL-3.0
+# Awing, 2026-12-18
+
+menu "Actions"
+config ACTIONS
+    bool "Enable actions thread"
+    default y
+    help
+        This option enables the actions thread
+
+if ACTIONS
+
+config ACTIONS_PRIORITY
+    int "Actions thread priority"
+    default 5
+    help
+        Actions thread priority
+
+config ACTIONS_STACK_SIZE
+    int "Actions thread stack size"
+    default 1024
+    help
+        Actions thread stack size
+endif
+endmenu
+
+menu "Brain"
+config BRAIN
+    bool "Enable brain thread"
+    default y
+    help
+        This option enables the brain thread
+
+if BRAIN
+
+config BRAIN_PRIORITY
+    int "Brain thread priority"
+    default 5
+    help
+        Brain thread priority
+config BRAIN_STACK_SIZE
+    int "Brain thread stack size"
+    default 1024
+    help
+        Brain thread stack size
+endif
+endmenu
+
+menu "IHM"
+config IHM
+    bool "Enable IHM thread"
+    default y
+    help
+        This option enables the IHM thread
+
+if IHM
+
+config IHM_PRIORITY
+    int "IHM thread priority"
+    default 5
+    help
+        IHM thread priority
+config IHM_STACK_SIZE
+    int "IHM thread stack size"
+    default 1024
+    help
+        IHM thread stack size
+endif
+endmenu
+
+menu "Motor"
+config MOTOR
+    bool "Enable motor thread"
+    default y
+    help
+        This option enables the motor thread
+
+if MOTOR
+
+config MOTOR_PRIORITY
+    int "Motor thread priority"
+    default 5
+    help
+        Motor thread priority
+config MOTOR_STACK_SIZE
+    int "Motor thread stack size"
+    default 1024
+    help
+        Motor thread stack size
+endif
+endmenu

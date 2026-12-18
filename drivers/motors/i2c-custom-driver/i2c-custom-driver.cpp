@@ -1,5 +1,5 @@
 /**
- * @file i2c-custom-driver.c
+ * @file i2c-custom-driver.cpp
  * @ingroup motors
  * @author Awing
  * SPDX-License-Identifier: AGPL-3.0
